@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Roadmap Show-Up | Perte de Poids</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #0a0a0f;
+            color: #e0e0e0;
+            overflow-x: hidden;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .main-title {
+            font-size: 3em;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            text-shadow: 0 0 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .subtitle {
+            color: #888;
+            font-size: 1.1em;
+        }
+
+        .roadmap-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .flow-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #667eea, #764ba2, #f093fb);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.6);
+            transform: translateX(-50%);
+            z-index: 0;
+        }
+
+        .step-container {
+            position: relative;
+            margin-bottom: 40px;
+            z-index: 1;
+        }
+
+        .step {
+            background: rgba(25, 25, 35, 0.95);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 0 0 40px rgba(102, 126, 234, 0.15);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .step:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6), 0 0 60px rgba(102, 126, 234, 0.3);
+            border-color: rgba(102, 126, 234, 0.6);
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8em;
+            font-weight: bold;
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.6);
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .step-timing {
+            margin-left: auto;
+            background: rgba(102, 126, 234, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            border: 1px solid rgba(102, 126, 234, 0.4);
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .message-block {
+            background: rgba(40, 40, 55, 0.6);
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 15px 0;
+            box-shadow: inset 0 0 20px rgba(102, 126, 234, 0.1);
+        }
+
+        .message-label {
+            color: #667eea;
+            font-weight: 700;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .message-content {
+            color: #d0d0d0;
+            line-height: 1.7;
+            white-space: pre-line;
+            font-size: 1.05em;
+        }
+
+        .action-item {
+            background: rgba(102, 126, 234, 0.15);
+            border: 1px solid rgba(102, 126, 234, 0.4);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin: 10px 0;
+            display: flex;
+            align-items: start;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .action-item:hover {
+            background: rgba(102, 126, 234, 0.25);
+            border-color: rgba(102, 126, 234, 0.6);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+        }
+
+        .action-icon {
+            font-size: 1.3em;
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 8px rgba(102, 126, 234, 0.6));
+        }
+
+        .action-text {
+            flex: 1;
+            color: #e8e8e8;
+        }
+
+        .warning-box {
+            background: rgba(244, 67, 54, 0.1);
+            border: 2px solid rgba(244, 67, 54, 0.4);
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            box-shadow: 0 0 20px rgba(244, 67, 54, 0.2);
+        }
+
+        .warning-title {
+            color: #ff6b6b;
+            font-weight: 700;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .warning-content {
+            color: #ffb3b3;
+            line-height: 1.6;
+        }
+
+        .touchpoint-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .touchpoint {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border: 1px solid rgba(102, 126, 234, 0.4);
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 0 0 20px rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .touchpoint:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4), 0 0 30px rgba(102, 126, 234, 0.4);
+        }
+
+        .touchpoint-time {
+            font-weight: 700;
+            font-size: 1.15em;
+            color: #f093fb;
+            margin-bottom: 8px;
+        }
+
+        .touchpoint-action {
+            color: #d0d0d0;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #ffd54f, #ffeb3b);
+            color: #000;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            box-shadow: 0 0 15px rgba(255, 235, 59, 0.5);
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2em;
+            }
+            
+            .step-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .step-timing {
+                margin-left: 0;
+            }
+
+            .flow-line {
+                left: 30px;
+            }
+        }
+
+        .emoji {
+            font-size: 1.2em;
+        }
+
+        .script-marker {
+            color: #f093fb;
+            font-weight: 700;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="main-title">⚡ MA ROADMAP SHOW-UP</div>
+        <div class="subtitle">De la proposition du call à la vente | Perte de Poids</div>
+    </div>
+
+    <div class="roadmap-container">
+        <div class="flow-line"></div>
+
+        <!-- ÉTAPE 1 : PROPOSITION DU CALL -->
+        <div class="step-container">
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Proposition du Call</div>
+                    <div class="step-timing">Après apport de valeur</div>
+                </div>
+
+                <div class="message-block">
+                    <div class="message-label"><span class="emoji">🎤</span> MESSAGE VOCAL INSTAGRAM</div>
+                    <div class="script-marker">📍 Contexte : Après 1+ min de valeur concrète</div>
+                    <div class="message-content">[Après avoir donné de la valeur pendant 1+ minute sur son problème spécifique]
+
+"Écoute [Prénom], je pense qu'il y a vraiment du potentiel pour toi.
+
+Ce que je viens de te partager, c'est juste la partie émergée de l'iceberg.
+
+Si tu veux aller plus loin et qu'on construise ensemble un plan d'action complet et personnalisé pour [objectif précis], je te propose qu'on fasse un call de 30 minutes.
+
+Pendant ce call :
+→ On va analyser en profondeur ce qui te bloque actuellement
+→ Je vais te créer ta roadmap personnalisée pour les 90 prochains jours
+→ Tu repartiras avec un plan concret des actions prioritaires à mettre en place cette semaine
+
+Et quoi qu'il arrive, tu auras ton plan d'action détaillé, même si on ne travaille pas ensemble après.
+
+Si ça te dit, je t'envoie mon calendrier directement et tu choisis le créneau qui te convient le mieux dans les 2-3 prochains jours.
+
+Ça te dit ?"</div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-icon">📲</div>
+                    <div class="action-text"><strong>Si elle dit oui :</strong> Envoyer immédiatement le lien Calendly</div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-icon">📅</div>
+                    <div class="action-text"><strong>Message accompagnement Calendly :</strong><br>"Voici mon calendrier 👇 Prends le créneau qui t'arrange dans les 48-72h (c'est important de rester dans cette fenêtre pour que ce soit efficace)"</div>
+                </div>
+
+                <div class="warning-box">
+                    <div class="warning-title">⚠️ RÈGLE DES 72H</div>
+                    <div class="warning-content">Calendrier limité aux 2-3 prochains jours max. Au-delà = chute massive du show-up.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 2 : CONFIRMATION WHATSAPP -->
+        <div class="step-container">
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Contact WhatsApp</div>
+                    <div class="step-timing">Dans les 5 min après réservation</div>
+                </div>
+
+                <div class="warning-box">
+                    <div class="warning-title">⚡ SPEED TO LEAD CRITIQUE</div>
+                    <div class="warning-content">Contacter dans les <span class="highlight">5 minutes max</span> après la réservation Calendly. Chaque minute compte énormément.</div>
+                </div>
+
+                <div class="message-block">
+                    <div class="message-label"><span class="emoji">🎤</span> MESSAGE VOCAL WHATSAPP (30-45 SEC MAX)</div>
+                    <div class="message-content">"Hey [Prénom] ! C'est [Ton Nom].
+
+Je viens de recevoir ta réservation pour [jour] à [heure]. Parfait !
+
+Écoute, j'ai déjà commencé à préparer des éléments spécifiquement pour toi, notamment ton plan d'action complet basé sur ce que tu m'as dit.
+
+Je vais t'envoyer juste après :
+→ Le témoignage d'une cliente qui avait exactement ton profil
+→ L'invitation Google Calendar avec le lien direct
+
+Confirme-moi juste que tu seras bien là [jour] à [heure] et qu'on est bon de ton côté ?
+
+À très vite !"</div>
+                </div>
+
+                <div class="message-block">
+                    <div class="message-label"><span class="emoji">💬</span> MESSAGE 1 - Témoignage (immédiatement après)</div>
+                    <div class="message-content">[Vidéo ou Screenshot témoignage]
+
+Regarde ce que [Prénom] a réussi à accomplir 👆
+
+Elle avait exactement le même objectif que toi : [objectif similaire]
+
+Son avant/après est incroyable 🔥</div>
+                </div>
+
+                <div class="message-block">
+                    <div class="message-label"><span class="emoji">💬</span> MESSAGE 2 - Calendar (2 min après)</div>
+                    <div class="message-content">Je t'ai envoyé l'invitation Google Calendar par email 📧
+
+Ajoute-la à ton calendrier pour avoir les rappels automatiques ! ✅</div>
+                </div>
+
+                <div class="action-item">
+                    <div class="action-icon">🔔</div>
+                    <div class="action-text"><strong>Obtenir les 3 micro-oui :</strong> Une fois qu'elle répond positivement au vocal</div>
+                </div>
+
+                <div class="message-block">
+                    <div class="message-label"><span class="emoji">💬</span> LES 3 MICRO-OUI</div>
+                    <div class="message-content">"Super ! Juste pour qu'on soit alignées :
+
+→ Tu seras dans un endroit calme pour qu'on échange tranquillement ? 
+[Attendre OUI]
+
+→ Tu es prête à investir si on trouve la bonne solution ensemble ?
+[Attendre OUI]
+
+→ Tu t'engages à être présente [jour] à [heure] ?
+[Attendre OUI]
+
+Parfait ! Tout est calé alors 💪"</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 3 : NURTURING -->
+        <div class="step-container">
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <div class="step-title">Séquence de Nurturing</div>
+                    <div class="step-timing">Entre réservation et call</div>
+                </div>
+
+                <div class="touchpoint-grid">
+                    <div class="touchpoint">
+                        <div class="touchpoint-time">T+4H</div>
+                        <div class="touchpoint-action"><strong>WhatsApp :</strong> Case study détaillé (avant/après client similaire)</div>
+                    </div>
+
+                    <div class="touchpoint">
+                        <div class="touchpoint-time">J-1 SOIR</div>
+                        <div class="touchpoint-action"><strong>WhatsApp :</strong> Rappel + renforcement valeur</div>
+                    </div>
+
+                    <div class="touchpoint">
+                        <div class="touchpoint-time">JOUR J MATIN</div>
+                        <div class="touchpoint-action"><strong>Appel 30 sec :</strong> Confirmation + engagement</div>
+                    </div>
+
+                    <div class="touchpoint">
+                        <div class="touchpoint-time">H-2</div>
+                        <div class="touchpoint-action"><strong>WhatsApp :</strong> Rappel + lien Google Meet</div>
+                    </div>
+
+                    <div class="touchpoint">
+                        <div class="touchpoint-time">H-0</div>
+                        <div class="touchpoint-action"><strong>WhatsApp :</strong> "C'est parti !" + lien</div>
+                    </div>
+                </div>
+
+                <div class="message-block">
+                    <div class="message-label"><span class="emoji">💬</span> T+4H - CASE STUDY</div>
+                    <div class="message-content">[Prénom] 👋
+
+Je voulais te partager le parcours de [Nom Cliente]
+
+[Photo/PDF avant-après]
+
+Situation de départ :
+• [X] kg à perdre
+• [Problème principal]
+• [Blocage]
+
+Résultats en 12 semaines :
+• -[X] kg
+• [Transformation 1]
+• [Transformation 2]
+
+[Jour] on construit TON plan personnalisé 🎯</div>
+                </div>
+
+                <div class="message-block">
+                    <div class="message-label"><span class="emoji">💬</span> J-1 SOIR - RAPPEL</div>
+                    <div class="message-content">[Prénom], petit rappel pour demain 📅
+
+RDV à [heure] pile
+
+J'ai finalisé ton plan d'action complet 🎁
+
+À demain ! 💪</div>
+                </div>
+
+                <div class="message-block">
+                    <div class="message-label"><span class="emoji">📞</span> JOUR J MATIN - APPEL 30 SEC</div>
+                    <div class="message-content"><strong>Si elle décroche :</strong>
+
+"Hey [Prénom], c'est [Ton Nom] !
+
+Je t'appelle rapidement pour confirmer notre call de [heure] aujourd'hui.
+
+J'ai fini de préparer ton plan d'action personnalisé et j'ai des éléments vraiment intéressants à te montrer.
+
+On est toujours bonne pour [heure] ?
+
+[OUI] → Parfait ! Je t'envoie le lien dans 2h sur WhatsApp. À tout à l'heure !"
+
+<strong>Si elle ne décroche pas :</strong>
+→ Vocal 15 sec + WhatsApp confirmation</div>
+                </div>
+
+                <div class="message-block">
+                    <div class="message-label"><span class="emoji">💬</span> H-2 - AVANT-DERNIER RAPPEL</div>
+                    <div class="message-content">[Prénom], on se voit dans 2 heures ! ⏰
+
+Voici le lien Google Meet :
+[LIEN]
+
+→ Un simple clic et tu es connectée
+→ Assure-toi d'être au calme 🎧
+
+Ton plan d'action complet t'attend 🎁
+
+À tout de suite ! 🔥</div>
+                </div>
+
+                <div class="message-block">
+                    <div class="message-label"><span class="emoji">💬</span> H-0 - DERNIER MESSAGE</div>
+                    <div class="message-content">C'est parti [Prénom] ! 🚀
+
+Je t'attends 👇
+[LIEN]
+
+Go ! 💪</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÉTAPE 4 : GESTION NO-SHOW -->
+        <div class="step-container">
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Si No-Show</div>
+                    <div class="step-timing">Protocole +5 min</div>
+                </div>
+
+                <div class="message-block">
+                    <div class="message-label"><span class="emoji">📞</span> +5 MIN - APPEL DIRECT</div>
+                    <div class="message-content"><strong>Si elle décroche :</strong>
+
+"Hey [Prénom] ! C'est [Ton Nom], je suis sur le call, je t'attends 😊
+
+Tout va bien ? Tu as un souci pour te connecter ?
+
+Le lien : [lien]
+
+Je reste connectée, prends 2 min et rejoins-moi !"</div>
+                </div>
+
+                <div class="message-block">
+                    <div class="message-label"><span class="emoji">💬</span> +10 MIN - WHATSAPP</div>
+                    <div class="message-content">[Prénom], je suis toujours connectée ! 💻
+
+J'ai ton plan d'action complet prêt 🎁
+
+Le lien : [LIEN]
+
+Dis-moi si tu as un problème technique !</div>
+                </div>
+
+                <div class="message-block">
+                    <div class="message-label"><span class="emoji">💬</span> +15 MIN - DERNIÈRE CHANCE (MÊME JOUR)</div>
+                    <div class="message-content">[Prénom],
+
+Je comprends, des imprévus arrivent 😊
+
+J'ai UN dernier créneau AUJOURD'HUI à [heure dans 2-3h]
+
+C'est maintenant ou jamais pour cette semaine.
+
+Tu confirmes pour [heure] ? 🎯</div>
+                </div>
+
+                <div class="warning-box">
+                    <div class="warning-title">🚨 RÈGLE ABSOLUE</div>
+                    <div class="warning-content">
+                        <strong>JAMAIS proposer J+1 ou plus après un no-show.</strong><br><br>
+                        Si elle refuse le même jour :<br>
+                        "Ok je comprends. Recontacte-moi quand tu seras vraiment décidée. Bonne continuation 😊"<br><br>
+                        Un 2e RDV après no-show = 5% de chances max.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ÉTAPE BONUS : RESCHEDULE -->
+        <div class="step-container">
+            <div class="step">
+                <div class="step-header">
+                    <div class="step-number">⚠️</div>
+                    <div class="step-title">Politique Reschedule</div>
+                    <div class="step-timing">Si demande avant le call</div>
+                </div>
+
+                <div class="warning-box">
+                    <div class="warning-title">📋 RÈGLES STRICTES</div>
+                    <div class="warning-content">
+                        <strong>1 reschedule maximum</strong><br>
+                        <strong>Même jour uniquement</strong><br><br>
+                        
+                        Réponse type :<br>
+                        "Pas de souci [Prénom] ! J'ai un créneau aujourd'hui à [heure]. Ça te va ?"<br><br>
+                        
+                        Si elle demande un autre jour :<br>
+                        "Malheureusement je n'ai plus de place cette semaine. On peut faire aujourd'hui à [heure] sinon ce sera pour plus tard quand j'aurai des disponibilités."<br><br>
+                        
+                        <strong>Si 2e reschedule :</strong> Laisser tomber (poliment).
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div style="text-align: center; padding: 60px 20px; color: #666;">
+        <p style="font-size: 0.9em;">
+            Roadmap optimisée • Perte de Poids B2C • Objectif : 80%+ show-up
+        </p>
+    </div>
+</body>
+</html>
